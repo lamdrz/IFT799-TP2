@@ -1,6 +1,6 @@
 import pandas as pd
 from histograms import histograms
-from exploration import find_best_k
+from exploration import evaluate_clusters, find_best_k, k_means
 
 DATA_FILE = '../data/dataTp2.csv'
 data = pd.read_csv(DATA_FILE)
@@ -15,6 +15,12 @@ FEATURES =[
 df = data[FEATURES].dropna()
 
 if __name__ == "__main__":
+    # 2.1
     # histograms(df, bins=30, output_dir='../output/histograms', show=False)
     
-    best_k_sil, best_k_ch, result = find_best_k(df)
+    # 2.2 scores best k
+    # best_k_sil, best_k_ch, result = find_best_k(df)
+
+    # 2.2 evaluation
+    k3 = k_means(3, df)
+    evaluate_clusters(data['sentiment'], k3['labels'], 3)
